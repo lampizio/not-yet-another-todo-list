@@ -4,13 +4,18 @@ import TodoInfo from './TodoInfo.jsx'
 import TodoList from './TodoList.jsx'
 
 const Todo = () => {
+    const tasks = [
+        { id: 'task-1', title: "Buy an elephant", isDone: false },
+        { id: 'task-2', title: "Pet the milk", isDone: true }
+    ]
+
     return (
         <div className="todo">
             <h1 className="todo__title">To Do List</h1>
             <AddTaskForm />
             <SearchTaskForm />
-            <TodoInfo />
-            <TodoList />
+            <TodoInfo totalTasks={tasks.length} doneTasks={tasks.filter((task) => task.isDone === true).length}/>
+            <TodoList tasks={tasks}/>
         </div>
     )
 }

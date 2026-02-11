@@ -1,17 +1,24 @@
 import TodoItem from "./TodoItem";
 
-const TodoList = () => {
-    const hasTasks = true;
+const TodoList = (props) => {
+    const {
+        tasks,
+    } = props;
 
-    if (!hasTasks) {
+    if (!tasks.length) {
         return <div className="todo__empty-message"></div>
     }
 
     return (
         <ul className="todo__list">
-            <TodoItem />
-            <TodoItem />
-            <TodoItem />
+            {tasks.map((task) => (
+                <TodoItem 
+                    className="todo__item" 
+                    key={task.id}
+                    {...task}
+                />
+            ))}
+            
         </ul>
     )
 }
