@@ -4,6 +4,8 @@ import Button from './Button'
 const AddTaskForm = (props) => {
     const {
         addTask,
+        newTaskTitle,
+        setNewTaskTitle,
     } = props;
 
     const onSubmit = (event) => {
@@ -17,7 +19,10 @@ const AddTaskForm = (props) => {
                 className="todo__field" 
                 id="newTask" 
                 label="New task title" 
-                type="text"/>
+                type="text"
+                value={newTaskTitle}
+                onInput={(event) => setNewTaskTitle(event.target.value)}
+            />
             <Button type="submit">Add</Button>
       </form>
     )
