@@ -5,12 +5,19 @@ import TodoInfo from './TodoInfo.jsx'
 import TodoList from './TodoList.jsx'
 
 const Todo = () => {
-    const [tasks, setTasks] = useState([
-        { id: 'task-1', title: "Buy an elephant", isDone: false },
-        { id: 'task-2', title: "Pet the milk", isDone: true }
-    ]);
+    const [tasks, setTasks] = useState(() => {
+        const savedTasks = localStorage.getItem('tasks');
+
+        if (savedTasks) {
+            return JSON.parse(savedTasks);
+        }
+
+        return [];
+    });
 
     const [newTaskTitle, setNewTaskTitle] = useState('');
+
+    const [searchQuery, setSearchQuery] = useState('');
 
     const deleteAllTasks = () => {
         const isConfirmed = confirm('You will delete all tasks it the list.\nAre you sure?');
@@ -37,11 +44,8 @@ const Todo = () => {
 
             setTasks([...tasks, newTask]);
             setNewTaskTitle('');
+            setSearchQuery('');
         }
-    }
-
-    const filterTasks = (query) => {
-        console.log(`Search ${query}`)
     }
 
     const toggleTaskComplete = (taskId, isDone) => {
@@ -56,6 +60,15 @@ const Todo = () => {
         )
     }
 
+    useEffect(() => {
+        localStorage.setItem('tasks', JSON.stringify(tasks))
+    }, [tasks])
+
+    const formattedSearchQuery = searchQuery.trim().toLowerCase();
+    const filteredTasks = formattedSearchQuery.length > 0 
+        ? tasks.filter(({ title }) => title.toLowerCase().includes(formattedSearchQuery)) 
+        : null
+
     return (
         <div className="todo">
             <h1 className="todo__title">To Do List</h1>
@@ -64,7 +77,10 @@ const Todo = () => {
                 newTaskTitle={newTaskTitle}
                 setNewTaskTitle={setNewTaskTitle}
             />
-            <SearchTaskForm onSearchInput={filterTasks}/>
+            <SearchTaskForm 
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+            />
             <TodoInfo 
                 totalTasks={tasks.length} 
                 doneTasks={tasks.filter((task) => task.isDone === true).length}
@@ -72,6 +88,7 @@ const Todo = () => {
             />
             <TodoList 
                 tasks={tasks}
+                filteredTasks={filteredTasks}
                 onDeleteTaskButtonClick={deleteTask}
                 onTaskCompleteChange={toggleTaskComplete}
             />
